@@ -1750,6 +1750,43 @@ footer{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap
         font-size: 21px;
     }
 }
+/* 주차 안내 사진 크게 표시 */
+
+#parking-photos {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 30px;
+}
+
+#parking-photos .photo-card {
+    margin: 0;
+    overflow: hidden;
+    border-radius: 14px;
+    border: 1px solid #dce5ef;
+}
+
+#parking-photos img {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: auto;
+    object-fit: contain;
+}
+
+#parking-photos figcaption {
+    font-size: 21px;
+    font-weight: 800;
+    color: #234763;
+    padding: 16px;
+    text-align: center;
+    background: #f0f5fc;
+}
+
+@media (max-width: 768px) {
+    #parking-photos figcaption {
+        font-size: 16px;
+    }
+}
 </style>
 </head>
 <body>
@@ -2359,22 +2396,25 @@ const CONFIG = {
     ],
 
     // 주차 안내 문구
-    parking:
-        "지정 주차장 주소 및 탑승 장소 사진은 추후 안내 예정입니다.",
+parking:
+    "■ 주차 가능 구역 1: 경남 거제시 고현동 1149\n" +
+    "■ 주차 가능 구역 2: 경남 거제시 고현동 1149\n" +
+    "■ 주차 가능 구역 3: 경남 거제시 고현동 1101\n\n" +
+    "※ 셔틀버스 승차장소는 주차 가능 구역 1 내부에 있습니다.\n" +
+    "※ 주차 가능 구역 1과 2는 울타리로 구분되어 있으며, 진입로가 서로 다릅니다.\n" +
+    "※ 아래 안내 사진을 참고하여 주차해 주시기 바랍니다.",
 
     // 주차 안내 사진
-    parkingPhotos: [
-        /*
-        {
-            src: "images/parking01.jpg",
-            title: "학교 정문 진입 안내"
-        },
-        {
-            src: "images/parking02.jpg",
-            title: "주차장 이용 안내"
-        }
-        */
-    ]
+parkingPhotos: [
+    {
+        src: "parking-school.png",
+        title: "교내 주차 안내 (12:30까지, 40대 한정)"
+    },
+    {
+        src: "parking-outside.png",
+        title: "주차 가능 구역 및 셔틀버스 승차장소 안내"
+    }
+]
 
 };
 
@@ -2848,7 +2888,7 @@ showPage();
 <script>
 // 보고회 카운트다운 (한국 표준시)
 function updateCountdown(){
- const start=Date.parse("2026-12-10T12:40:00+09:00"), end=Date.parse("2026-12-10T15:50:00+09:00"), now=Date.now();
+ const start=Date.parse("2026-12-10T12:40:00+09:00"), end=Date.parse("2026-12-10T15:40:00+09:00"), now=Date.now();
  const target=document.getElementById("countdown-text");
  if(now>=end){target.textContent="함께해 주셔서 감사합니다!";return;}
  if(now>=start){target.textContent="지금 보고회가 진행 중입니다!";return;}
