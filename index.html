@@ -1787,6 +1787,8 @@ footer{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap
         font-size: 16px;
     }
 }
+
+.conference-table tbody tr:last-child td { background-color: #ffffff !important; }
 </style>
 </head>
 <body>
@@ -2224,6 +2226,21 @@ footer{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap
     셔틀버스 출발 시간에 늦지 않도록 도착해 주세요.
 </p>
 </aside>
+<h2 class="section-title">
+<i data-lucide="car-front"></i>
+            주차 안내
+        </h2>
+<div class="parking-box">
+<p id="parking-guide" style="margin:0; white-space:pre-line;"></p>
+</div>
+<div hidden="" id="parking-photo-section">
+<h2 class="section-title">
+<i data-lucide="images"></i>
+                주차 및 진입 안내 사진
+            </h2>
+<div class="photo-grid" id="parking-photos"></div>
+</div>
+<h2 class="section-title" style="margin-top:32px;"><i data-lucide="map-pin"></i> 장평초등학교 위치 및 길찾기</h2>
 <div class="map-layout">
 <iframe allowfullscreen="" class="map-frame" id="school-map" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="장평초등학교 위치">
 </iframe>
@@ -2254,20 +2271,7 @@ footer{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap
 </div>
 </div>
 </div>
-<h2 class="section-title">
-<i data-lucide="car-front"></i>
-            주차 안내
-        </h2>
-<div class="parking-box">
-<p id="parking-guide" style="margin:0; white-space:pre-line;"></p>
-</div>
-<div hidden="" id="parking-photo-section">
-<h2 class="section-title">
-<i data-lucide="images"></i>
-                주차 및 진입 안내 사진
-            </h2>
-<div class="photo-grid" id="parking-photos"></div>
-</div>
+
 </div>
 </section>
 </main>
