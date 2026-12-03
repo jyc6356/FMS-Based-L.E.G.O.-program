@@ -1891,7 +1891,7 @@ footer{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap
 </div>
 <p>공개수업 참관 신청이 마감되었습니다.</p>
 <span class="quick-link">
-                마감 안내 보
+                마감 안내 보기
                 <i data-lucide="arrow-right"></i>
 </span>
 </a>
@@ -2482,7 +2482,13 @@ CONFIG.notices.forEach(notice => {
     const link = createElement("a", notice.kind === "registration" ? "공개수업 참관 신청" : "오시는 길 참고 →", "notice-link");
     link.href = notice.kind === "registration" ? "#apply" : "#visit";
     if (notice.kind === "registration") {
-        li.append(link, "은 ", createElement("strong", "12월 2일(수)까지", "notice-deadline"), " 완료해 주시기 바랍니다.");
+  li.append(
+    link,
+    "이 ",
+    createElement("strong", "종료되었습니다.", "notice-deadline"),
+    document.createElement("br"),
+    createElement("strong", "최종 분반 결과는 보고회 당일 안내합니다.")
+);
     } else {
         li.append(createElement("span", "보고회 당일 운동장 공개수업으로 인해 교내 주차 공간이 제한됩니다.", "notice-line"));
         const line = createElement("span", "교외 주차장 및 셔틀버스를 이용해 주시기 바랍니다. ", "notice-line");
