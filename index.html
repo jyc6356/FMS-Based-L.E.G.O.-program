@@ -1789,6 +1789,25 @@ footer{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap
 }
 
 .conference-table tbody tr:last-child td { background-color: #ffffff !important; }
+/* 공개수업 신청 마감 이미지 */
+.registration-closed-image {
+    width: 100%;
+    margin: 20px auto;
+}
+
+.registration-closed-image img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 16px;
+}
+
+/* 기존 신청 안내 및 입력 양식 숨기기 */
+#apply .guide-box,
+#apply #registration-form,
+#apply #success-area {
+    display: none !important;
+}
 </style>
 </head>
 <body>
@@ -1869,16 +1888,10 @@ footer{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap
 <div class="icon-circle"><img alt="" class="menu-art" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxNjAgMTQwIj48cmVjdCB4PSIzNSIgeT0iMjAiIHdpZHRoPSI5MSIgaGVpZ2h0PSIxMTEiIHJ4PSIxMiIgZmlsbD0iI2M4ZTViNSIvPjxyZWN0IHg9IjI5IiB5PSIxNSIgd2lkdGg9IjkxIiBoZWlnaHQ9IjExMSIgcng9IjEwIiBmaWxsPSIjZmZmIiBzdHJva2U9IiM0MzgzNGIiIHN0cm9rZS13aWR0aD0iNSIvPjxyZWN0IHg9IjUxIiB5PSI4IiB3aWR0aD0iNDciIGhlaWdodD0iMjAiIHJ4PSI3IiBmaWxsPSIjNDM4MzRiIi8+PGcgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjNDM4MzRiIiBzdHJva2Utd2lkdGg9IjUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCI+PHBhdGggZD0ibTQzIDQ4IDYgNiAxMS0xM20tMTcgMzIgNiA2IDExLTEzbS0xNyAzMiA2IDYgMTEtMTMiLz48L2c+PHBhdGggZD0iTTcwIDQ4aDMzTTcwIDczaDMzTTcwIDk4aDIwIiBzdHJva2U9IiNhOGJjYTYiIHN0cm9rZS13aWR0aD0iNSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+PHBhdGggZD0ibTk0IDEwOSA4LTIwIDM1LTM1IDEyIDEyLTM1IDM1WiIgZmlsbD0iI2Y2Yzk0ZSIgc3Ryb2tlPSIjOTc2ZDFkIiBzdHJva2Utd2lkdGg9IjMiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz48cGF0aCBkPSJtOTQgMTA5IDgtMjAgMTIgMTJaIiBmaWxsPSIjZjNkZmJiIi8+PHBhdGggZD0ibTk0IDEwOSA0LTEwIDYgNloiIGZpbGw9IiM0NzU1NjkiLz48L3N2Zz4="/></div>
 <div class="apply-title-row">
 <h2>공개수업 신청</h2>
-<div class="handwritten-note">
-<span class="handwritten-stars">☆☆☆</span>
-<span class="handwritten-text">
-            12월 2일(수)까지 신청 필수!
-        </span>
 </div>
-</div>
-<p>희망 수업을 선택하고 참관을 신청하세요.</p>
+<p>공개수업 참관 신청이 마감되었습니다.</p>
 <span class="quick-link">
-                참관 신청
+                마감 안내 보
                 <i data-lucide="arrow-right"></i>
 </span>
 </a>
@@ -2040,12 +2053,15 @@ footer{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap
 <section class="page" hidden="" id="apply">
 <div class="paper form-container">
 <h1 class="page-heading">
-<i data-lucide="clipboard-check"></i>
-            공개수업 신청
-        </h1>
-<p class="page-description">
-            공개수업 참관을 위한 희망 수업을 신청해 주세요.
-        </p>
+    <i data-lucide="clipboard-check"></i>
+    공개수업 신청
+</h1>
+
+<div class="registration-closed-image">
+    <img src="registration-closed.png"
+         alt="공개수업 참관 신청 마감 안내">
+</div>
+
 <div class="guide-box">
 <h3>참관 신청 안내</h3>
 <ul>
