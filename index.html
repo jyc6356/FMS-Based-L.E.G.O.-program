@@ -2282,7 +2282,7 @@ footer{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap
         </p>
 <aside class="parking-alert">
 <h2>방문 전 주차 안내를 반드시 확인해 주세요!</h2>
-<p>보고회 당일 운동장에서 공개수업이 이루어지는 관계로 <span style="display: inline; color: #174e9c; font-weight: 800; font-size: inherit;">운동장 주차가 불가합니다.</span></p>
+<p>보고회 당일 <span style="display: inline; color: #174e9c; font-weight: 800; font-size: inherit;">운동장 주차가 불가합니다.</span></p>
 <strong>12시 30분 이후 도착하거나 교내 주차장이 만차인 경우 반드시 교외 주차장 및 셔틀버스를 이용해 주세요.</strong>
 <div class="parking-highlight-grid">
 
@@ -2432,10 +2432,11 @@ const CONFIG = {
     registrationOpen: true,
 
     // 공지사항
-    notices: [
-        { kind: "registration" },
-        { kind: "parking" }
-    ],
+notices: [
+    { kind: "locationChange" },
+    { kind: "registration" },
+    { kind: "parking" }
+],
 
     // 보고회 시간표
     schedule: [
@@ -2498,7 +2499,7 @@ const CONFIG = {
             name: "즐거운 넘기 운동!",
             teacher: "2-3 교사",
             topic: "넘기",
-            location: "운동장"
+            location: "서관 1층 교"
         }
     ],
 
@@ -2581,7 +2582,25 @@ CONFIG.notices.forEach(notice => {
     const li = createElement("li");
     const link = createElement("a", notice.kind === "registration" ? "공개수업 참관 신청" : "오시는 길 참고 →", "notice-link");
     link.href = notice.kind === "registration" ? "#apply" : "#visit";
-    if (notice.kind === "registration") {
+    if (notice.kind === "locationChange") {
+    const changeTitle = createElement(
+        "strong",
+        "우천 예보로 인해 공개수업 장소가 변경되었습니다."
+    );
+
+    changeTitle.style.color = "#b42318";
+    changeTitle.style.fontWeight = "800";
+
+    li.append(
+        changeTitle,
+        document.createElement("br"),
+        createElement(
+            "strong",
+            "수업 5(2-3): 운동장 → 서관 1층 교실"
+        )
+    );
+
+} else if (notice.kind === "registration") {
   li.append(
     link,
     "이 ",
@@ -2590,7 +2609,7 @@ CONFIG.notices.forEach(notice => {
     createElement("strong", "최종 분반 결과는 보고회 당일 안내합니다.")
 );
     } else {
-        li.append(createElement("span", "보고회 당일 운동장 공개수업으로 인해 교내 주차 공간이 제한됩니다.", "notice-line"));
+        li.append(createElement("span", "보고회 당일 교내 주차 공간이 제한됩니다.", "notice-line"));
         const line = createElement("span", "교외 주차장 및 셔틀버스를 이용해 주시기 바랍니다. ", "notice-line");
         line.append(link);
         li.append(line);
